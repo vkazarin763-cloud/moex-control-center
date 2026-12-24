@@ -1,9 +1,79 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MOEX Control Center</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#17253b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:clamp(24px,5vw,36px)}small,p{color:#52647b}section,article{background:#ffffff;border:1px solid #dce4ef;border-radius:14px;padding:20px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.grid article{margin:0}a{color:#1759a8}strong{font-size:26px}header{border-bottom:1px solid #dce4ef} .status{color:#946200}h2{font-size:20px}</style><main><header><small>MOEX / PERSONAL DASHBOARD</small><h1>Control Center</h1><p class="status">v0.8 · Личный кабинет</p></header><h2>Проекты</h2><div class="grid"><article><b>MOEX Long/Short Portfolio</b><p>Долгосрочный портфель</p><a href="https://github.com/vkazarin763-cloud/moex-portfolio-system/actions">Запуски GitHub</a></article><article><b>Impulse Hunter</b><p>Новостные импульсы</p><small id="impulse">Войдите для просмотра мониторинга.</small></article><article><b>Arbitrage Bot</b><p>Арбитраж</p><small id="arb">Войдите для просмотра мониторинга.</small></article><article><b>Исследователь стратегий (Codex)</b><p>Исследование стратегий</p><small>Телеметрия не подключена</small></article></div><section><h2>Виртуальные SHORT-сделки</h2><form id="login"><label>Электронная почта <input type="email" name="email" required autocomplete="username"></label><label>Пароль <input type="password" name="password" required autocomplete="current-password"></label><button>Войти</button></form><button id="logout" hidden>Выйти</button><p id="message" role="status">Войдите для просмотра данных.</p><div id="trades"></div><h2>Долгосрочный виртуальный портфель</h2><p id="portfolio">Войдите для просмотра мониторинга.</p></section><section><h2>Безопасность</h2><p>Доступ к журналу ограничен владельцем. Отправка торговых заявок отсутствует.</p></section></main><style>form{display:grid;gap:12px;max-width:400px}label{display:grid;gap:5px}input,button{font:inherit;padding:12px;border:1px solid #dce4ef;border-radius:8px}button{background:#1759a8;color:white;cursor:pointer}#trades article{overflow-wrap:anywhere}</style><script>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MOEX Control Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#17253b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:clamp(24px,5vw,36px)}small,p{color:#52647b}section,article{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:20px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.grid article{margin:0;min-width:0}a{color:#1759a8}header{border-bottom:1px solid #dce4ef}h2{font-size:20px}h3{font-size:18px;margin-top:8px}.status{color:#946200}.fresh{color:#17723d}.stale{color:#946200}.error{color:#a12727}form{display:grid;gap:12px;max-width:400px}label{display:grid;gap:5px}input,button{font:inherit;padding:12px;border:1px solid #dce4ef;border-radius:8px}button{background:#1759a8;color:white;cursor:pointer}button:disabled{opacity:.5}#trades article,.details{overflow-wrap:anywhere;white-space:pre-line}.metric{font-size:26px;font-weight:700;margin:5px 0}.caption{font-size:14px}.grid small{display:block;white-space:pre-line;overflow-wrap:anywhere} [hidden]{display:none!important}@media(max-width:600px){main{padding:14px}section,article{padding:14px}}
+</style></head>
+<body><main><header><small>MOEX / PERSONAL DASHBOARD</small><h1>Control Center</h1><p class="status">v0.9 · Мониторинг проектов</p></header>
+<section><h2>Личный кабинет</h2><form id="login"><label>Электронная почта <input type="email" name="email" required autocomplete="username"></label><label>Пароль <input type="password" name="password" required autocomplete="current-password"></label><button>Войти</button></form><button id="logout" hidden>Выйти</button><p id="message" role="status">Войдите для просмотра данных.</p></section>
+<h2>Проекты</h2><div class="grid">
+<article><small>VPS · Виртуальная торговля</small><h3>Impulse Hunter</h3><div id="impulse-state" class="status">Вход не выполнен</div><div id="impulse-metric" class="metric">—</div><small>Открытые позиции</small><p id="impulse-details" class="details">Войдите для просмотра мониторинга.</p><div id="impulse-positions"></div></article>
+<article><small>VPS · Виртуальная торговля</small><h3>Arbitrage Bot</h3><div id="arb-state" class="status">Вход не выполнен</div><div id="arb-metric" class="metric">—</div><small>Активные позиции</small><p id="arb-details" class="details">Войдите для просмотра мониторинга.</p></article>
+<article><small>GitHub Actions · Строгий paper-портфель</small><h3>Long/Short Portfolio</h3><div id="portfolio-state" class="status">Вход не выполнен</div><div id="portfolio-metric" class="metric">—</div><small>Позиции строгого портфеля</small><p id="portfolio-details" class="details">Войдите для просмотра мониторинга.</p><a href="https://github.com/vkazarin763-cloud/moex-portfolio-system/actions">Запуски GitHub</a></article>
+<article><h3>Исследователь стратегий (Codex)</h3><small>Телеметрия не подключена. Отложено.</small></article></div>
+<section><h2>Журнал виртуальных SHORT-сделок</h2><p class="caption">Отдельный журнал; не является состоянием строгого Long/Short Portfolio.</p><p id="trade-state">Войдите для просмотра журнала.</p><div id="trades"></div></section>
+<section><h2>О данных</h2><p>Обновление каждые 30 секунд при открытом кабинете. Время МСК. Свежий снимок VPS означает наличие данных, а не гарантию работы процесса в данный момент. При устаревании более 3 минут показываем предупреждение. Нет данных не означает ноль позиций. Реальные сделки не выполняются.</p></section></main>
+<script>
 const base='https://hbvyrznthzpstutcriuw.supabase.co',key='sb_publishable_KUDkzk2p4jgq1vZn_SNlpQ_FcmPqFU5';
-const form=document.getElementById('login'),msg=document.getElementById('message'),out=document.getElementById('trades'),logout=document.getElementById('logout');const portfolio=document.getElementById('portfolio');let token=null,timer=null,epoch=0;
-const arb=document.getElementById('arb');const impulse=document.getElementById('impulse');function reset(){impulse.textContent='Войдите для просмотра мониторинга.';arb.textContent='Войдите для просмотра мониторинга.';epoch++;token=null;clearInterval(timer);out.replaceChildren();portfolio.textContent='Войдите для просмотра мониторинга.';form.hidden=false;form.style.display='grid';logout.hidden=true;msg.textContent='Войдите для просмотра данных.'}
-async function loadImpulse(){const e=epoch;if(!token)return;try{const r=await fetch(base+'/rest/v1/cc_impulse_summary?select=sessions,latest,trade_records',{headers:{apikey:key,Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(e!==epoch)return;const s=rows[0];impulse.textContent=s?'Сессии: '+s.sessions+' · Записи сделок (не уникальные): '+s.trade_records+' · Последний снимок: '+(s.latest?new Date(s.latest).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК':'нет данных'):'Нет данных';}catch{if(e===epoch)impulse.textContent='Ошибка получения мониторинга';}} async function loadArb(){const e=epoch;if(!token)return;try{const r=await fetch(base+'/rest/v1/cc_arbitrage_summary?select=windows,latest,paper_trades',{headers:{apikey:key,Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(e!==epoch)return;const s=rows[0];arb.textContent=s?'Окна наблюдений: '+s.windows+' · Виртуальные операции: '+s.paper_trades+' · Последний снимок: '+(s.latest?new Date(s.latest).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК':'нет данных'):'Нет данных';}catch{if(e===epoch)arb.textContent='Ошибка получения мониторинга';}} async function loadPortfolio(){const e=epoch;if(!token)return;try{const r=await fetch(base+'/rest/v1/lt_paper_v1?slot=eq.monitor&select=updated_at,payload',{headers:{apikey:key,Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(e!==epoch)return;const s=rows[0];portfolio.textContent=s?'Позиции: '+(s.payload.holdings??'—')+' · Данные: '+(s.payload.usable===true?'пригодны':'пригодность не подтверждена')+' · Снимок: '+new Date(s.updated_at).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК':'Снимок недоступен';}catch{if(e===epoch)portfolio.textContent='Ошибка получения мониторинга';}} async function load(){const e=epoch;if(!token)return;void loadPortfolio();void loadArb();void loadImpulse();try{const r=await fetch(base+'/rest/v1/ls_virtual_short_trades?select=instrument,state,entry_price,quantity,net_pnl,opened_at&order=opened_at.desc&limit=100',{headers:{apikey:key,Authorization:'Bearer '+token},cache:'no-store'});if(e!==epoch)return;if(r.status===401){reset();msg.textContent='Сессия истекла. Войдите снова.';return}if(!r.ok)throw Error();const rows=await r.json();if(e!==epoch)return;out.replaceChildren();for(const t of rows){const a=document.createElement('article');a.textContent=[t.instrument,t.state,'Вход: '+(t.entry_price??'—'),'Количество: '+(t.quantity??'—'),'PnL: '+(t.net_pnl??'—')].join(' · ');out.append(a)}msg.textContent=(rows.length?'Последние записи: '+rows.length:'Нет доступных SHORT-сделок')+' · '+new Date().toLocaleTimeString('ru-RU');}catch{if(e===epoch){out.replaceChildren();msg.textContent='Ошибка получения данных. Повторяем запрос.'}}}
-form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;try{const d=new FormData(form);const r=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email:d.get('email'),password:d.get('password')})});form.elements.password.value='';if(!r.ok)throw Error();const s=await r.json();token=s.access_token;if(!token)throw Error();epoch++;form.style.display='none';logout.hidden=false;await load();if(token)timer=setInterval(load,30000)}catch{reset();msg.textContent='Не удалось войти. Проверьте почту и пароль.'}finally{b.disabled=false}});
+const $=id=>document.getElementById(id), form=$('login'), msg=$('message'), out=$('trades'), logout=$('logout');
+let token=null,timer=null,epoch=0,loadingEpoch=-1;
+const show=(id,value)=>{$(id).textContent=String(value)};
+const val=v=>typeof v==='number'&&Number.isFinite(v)?String(v):'—';
+const ts=t=>t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК':'нет данных';
+const state=(id,label,cls)=>{show(id,label);$(id).className=cls};
+function clearBot(name,label='Вход не выполнен',details='Войдите для просмотра мониторинга.'){
+ state(name+'-state',label,'status');show(name+'-metric','—');show(name+'-details',details);
+ if(name==='impulse')$('impulse-positions').replaceChildren();
+}
+function reset(){epoch++;token=null;clearInterval(timer);timer=null;loadingEpoch=-1;['impulse','arb','portfolio'].forEach(n=>clearBot(n));out.replaceChildren();show('trade-state','Войдите для просмотра журнала.');form.hidden=false;logout.hidden=true;msg.textContent='Войдите для просмотра данных.'}
+function renderBot(name,row){
+ if(!row){clearBot(name,'Нет снимка','Данные VPS недоступны.');return}
+ const age=(Date.now()-Date.parse(row.saved_at))/1000;
+ const fresh=Number.isFinite(age)&&age>=-30&&age<=180;
+ const phase=typeof row.phase==='string'?row.phase:'не указана';
+ state(name+'-state',fresh?'Свежий снимок · '+phase:'Снимок устарел · '+phase,fresh?'fresh':'stale');
+ show(name+'-metric',val(row.open_positions));
+ let detail=['Закрыто: '+val(row.closed_positions),'Режим: '+(row.trade_enabled===false?'paper-only':row.trade_enabled===true?'торговля разрешена':'не указан'),'Снимок: '+ts(row.saved_at)];
+ if(name==='impulse'){
+ detail.splice(1,0,'Ожидают: '+val(row.pending),'Сумма net %: '+val(row.sum_net_pct));
+ const root=$('impulse-positions');root.replaceChildren();
+ if(Array.isArray(row.positions)&&row.positions.length){
+ for(const p of row.positions.slice(0,100)){
+ if(!p||typeof p!=='object')continue;
+ const li=document.createElement('p');li.className='caption';li.textContent=[p.symbol||p.ticker||p.instrument||'Инструмент не указан',p.direction||p.side||'',p.entry_price!=null?'Вход '+String(p.entry_price):'',p.net_pct!=null?'Net '+String(p.net_pct)+'%':''].filter(Boolean).join(' · ');root.append(li);
+ }
+ }else if(row.open_positions>0){const li=document.createElement('small');li.textContent='Детализация открытых позиций отсутствует в снимке.';root.append(li);}
+ }else {detail.splice(1,0,'Неразрешённые: '+val(row.pending),'Строгие наблюдения: '+val(row.strict_rows));if(row.open_positions>0)detail.push('Снимок содержит число позиций, без детализации.');}
+ show(name+'-details',detail.join('\n'));
+}
+function renderPortfolio(row){
+ if(!row||!row.payload||typeof row.payload!=='object'){clearBot('portfolio','Нет снимка','Мониторинг портфеля недоступен.');return;}
+ const p=row.payload, reasons=p.reasons||{};
+ state('portfolio-state',p.usable===true?'Данные пригодны':p.usable===false?'Защита: данные неполные':'Пригодность неизвестна',p.usable===true?'fresh':'stale');
+ show('portfolio-metric',val(p.holdings));
+ show('portfolio-details',['Котировки: '+val(p.quotes),'Без проверенного отчёта: '+val(reasons.missing_verified_report),'Не определён эмитент: '+val(reasons.issuer_unresolved),'Ребалансировка: '+(p.rebalance_enabled===true?'включена':p.rebalance_enabled===false?'выключена':'неизвестно'),'Снимок: '+ts(row.updated_at)].join('\n'));
+}
+function renderTrades(rows){
+ out.replaceChildren();
+ for(const t of rows){const a=document.createElement('article');a.textContent=[t.instrument,t.state,'Вход: '+(t.entry_price??'—'),'Количество: '+(t.quantity??'—'),'PnL: '+(t.net_pnl??'—')].join(' · ');out.append(a);}
+ show('trade-state',rows.length?'Последние записи: '+rows.length:'Нет доступных SHORT-сделок');
+}
+async function request(path,access){const r=await fetch(base+'/rest/v1/'+path,{headers:{apikey:key,Authorization:'Bearer '+access},cache:'no-store'});if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{status:r.status});const rows=await r.json();if(!Array.isArray(rows))throw Error('response');return rows}
+async function load(){
+ const e=epoch,access=token;if(!access||loadingEpoch===e)return;loadingEpoch=e;
+ try{
+ const results=await Promise.allSettled([
+ request('cc_vps_live_v1?select=bot_id,saved_at,phase,trade_enabled,open_positions,closed_positions,pending,sum_net_pct,positions,strict_rows',access),
+ request('lt_paper_v1?slot=eq.monitor&select=updated_at,payload',access),
+ request('ls_virtual_short_trades?select=instrument,state,entry_price,quantity,net_pnl,opened_at&order=opened_at.desc&limit=100',access)]);
+ if(e!==epoch)return;
+ if(results.some(r=>r.status==='rejected'&&r.reason?.status===401)){reset();msg.textContent='Сессия истекла. Войдите снова.';return;}
+ const [bots,portfolio,trades]=results;
+ if(bots.status==='fulfilled'){renderBot('impulse',bots.value.find(x=>x.bot_id==='impulse-vps'));renderBot('arb',bots.value.find(x=>x.bot_id==='arbitrage-vps'))}else{clearBot('impulse','Ошибка получения данных','Повторим через 30 секунд.');clearBot('arb','Ошибка получения данных','Повторим через 30 секунд.');}
+ if(portfolio.status==='fulfilled')renderPortfolio(portfolio.value[0]);else clearBot('portfolio','Ошибка получения данных','Повторим через 30 секунд.');
+ if(trades.status==='fulfilled')renderTrades(trades.value);else{out.replaceChildren();show('trade-state','Ошибка получения журнала.');}
+ msg.textContent=(results.every(x=>x.status==='fulfilled')?'Данные обновлены: ':'Часть данных недоступна. Проверка: ')+ts(new Date().toISOString());
+ }finally{if(loadingEpoch===e)loadingEpoch=-1}
+}
+form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;try{const d=new FormData(form);const r=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email:d.get('email'),password:d.get('password')})});form.elements.password.value='';if(!r.ok)throw Error();const s=await r.json();if(!s.access_token)throw Error();token=s.access_token;epoch++;form.hidden=true;logout.hidden=false;await load();if(token)timer=setInterval(load,30000)}catch{reset();msg.textContent='Не удалось войти. Проверьте почту и пароль.'}finally{b.disabled=false}});
 logout.addEventListener('click',()=>{const old=token;reset();if(old)fetch(base+'/auth/v1/logout',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+old}}).catch(()=>{})});
-</script></html>
+</script></body></html>
