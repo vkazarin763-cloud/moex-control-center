@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MOEX Control Center</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#17253b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:clamp(24px,5vw,36px)}small,p{color:#52647b}section,article{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:20px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.grid article{margin:0;min-width:0}a{color:#1759a8}header{border-bottom:1px solid #dce4ef}h2{font-size:20px}h3{font-size:18px;margin-top:8px}.status{color:#946200}.fresh{color:#17723d}.stale{color:#946200}.error{color:#a12727}form{display:grid;gap:12px;max-width:400px}label{display:grid;gap:5px}input,button{font:inherit;padding:12px;border:1px solid #dce4ef;border-radius:8px}button{background:#1759a8;color:white;cursor:pointer}button:disabled{opacity:.5}#trades article,.details{overflow-wrap:anywhere;white-space:pre-line}.metric{font-size:26px;font-weight:700;margin:5px 0}.caption{font-size:14px}.grid small{display:block;white-space:pre-line;overflow-wrap:anywhere} .position-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.position-grid article{margin:0;padding:12px}.position-grid p{margin:5px 0;font-size:14px}[hidden]{display:none!important}@media(max-width:600px){main{padding:14px}section,article{padding:14px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#17253b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}h1{font-size:clamp(24px,5vw,36px)}small,p{color:#52647b}section,article{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:20px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.grid article{margin:0;min-width:0}a{color:#1759a8}header{border-bottom:1px solid #dce4ef}h2{font-size:20px}h3{font-size:18px;margin-top:8px}.status{color:#946200}.fresh{color:#17723d}.stale{color:#946200}.error{color:#a12727}form{display:grid;gap:12px;max-width:400px}label{display:grid;gap:5px}input,button{font:inherit;padding:12px;border:1px solid #dce4ef;border-radius:8px}button{background:#1759a8;color:white;cursor:pointer}button:disabled{opacity:.5}#trades article,.details{overflow-wrap:anywhere;white-space:pre-line}.metric{font-size:26px;font-weight:700;margin:5px 0}.caption{font-size:14px}.grid small{display:block;white-space:pre-line;overflow-wrap:anywhere} .position-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.position-grid article{margin:0;padding:12px}.position-grid p{margin:5px 0;font-size:14px}summary{cursor:pointer;color:#1759a8;font-weight:600;padding:12px 0}#experimental-portfolio{border-color:#9cbbde}[hidden]{display:none!important}@media(max-width:600px){main{padding:14px}section,article{padding:14px}}
 </style></head>
-<body><main><header><small>MOEX / PERSONAL DASHBOARD</small><h1>Control Center</h1><p class="status">v1.0 · Мониторинг проектов</p></header>
+<body><main><header><small>MOEX / PERSONAL DASHBOARD</small><h1>Control Center</h1><p class="status">v1.1 · Мониторинг проектов</p></header>
 <section><h2>Личный кабинет</h2><form id="login"><label>Электронная почта <input type="email" name="email" required autocomplete="username"></label><label>Пароль <input type="password" name="password" required autocomplete="current-password"></label><button>Войти</button></form><button id="logout" hidden>Выйти</button><p id="message" role="status">Войдите для просмотра данных.</p></section>
+<section id="experimental-portfolio"><h2>Long/Short Portfolio · экспериментальный</h2><p class="caption">Виртуальный портфель с открытыми позициями. Не брокерский счёт.</p><p id="experimental-state" role="status">Войдите для просмотра портфеля.</p><div id="experimental-count" class="metric">—</div><small>Открытые позиции</small><p id="experimental-metrics" class="details"></p><details id="experimental-list" hidden><summary id="experimental-summary">Открытые позиции</summary><div id="experimental-positions" class="position-grid"></div></details></section>
 <h2>Проекты</h2><div class="grid">
 <article><small>VPS · Виртуальная торговля</small><h3>Impulse Hunter</h3><div id="impulse-state" class="status">Вход не выполнен</div><div id="impulse-metric" class="metric">—</div><small>Открытые позиции</small><p id="impulse-details" class="details">Войдите для просмотра мониторинга.</p><div id="impulse-positions"></div></article>
 <article><small>VPS · Виртуальная торговля</small><h3>Arbitrage Bot</h3><div id="arb-state" class="status">Вход не выполнен</div><div id="arb-metric" class="metric">—</div><small>Активные позиции</small><p id="arb-details" class="details">Войдите для просмотра мониторинга.</p></article>
-<article><small>GitHub Actions · Строгий paper-портфель</small><h3>Long/Short Portfolio</h3><div id="portfolio-state" class="status">Вход не выполнен</div><div id="portfolio-metric" class="metric">—</div><small>Позиции строгого портфеля</small><p id="portfolio-details" class="details">Войдите для просмотра мониторинга.</p><a href="https://github.com/vkazarin763-cloud/moex-portfolio-system/actions">Запуски GitHub</a></article>
+<article><small>GitHub Actions · Строгий paper-портфель</small><h3>Строгий портфель · диагностика</h3><div id="portfolio-state" class="status">Вход не выполнен</div><div id="portfolio-metric" class="metric">—</div><small>Позиции, прошедшие строгий фильтр</small><p id="portfolio-details" class="details">Войдите для просмотра мониторинга.</p><a href="https://github.com/vkazarin763-cloud/moex-portfolio-system/actions">Запуски GitHub</a></article>
 <article><h3>Исследователь стратегий (Codex)</h3><small>Телеметрия не подключена. Отложено.</small></article></div>
-<section><h2>Экспериментальный Long/Short Portfolio</h2><p class="caption">Отдельный виртуальный портфель. Обновляется после успешного исследования; не реальный брокерский счёт.</p><p id="experimental-state" role="status">Войдите для просмотра портфеля.</p><p id="experimental-metrics" class="details"></p><div id="experimental-positions" class="position-grid"></div></section><section><h2>Журнал виртуальных SHORT-сделок</h2><p class="caption">Отдельный журнал; не является состоянием строгого Long/Short Portfolio.</p><p id="trade-state">Войдите для просмотра журнала.</p><div id="trades"></div></section>
+<section><h2>Журнал виртуальных SHORT-сделок</h2><p class="caption">Отдельный журнал; не является состоянием строгого Long/Short Portfolio.</p><p id="trade-state">Войдите для просмотра журнала.</p><div id="trades"></div></section>
 <section><h2>О данных</h2><p>Обновление каждые 30 секунд при открытом кабинете. Время МСК. Свежий снимок VPS означает наличие данных, а не гарантию работы процесса в данный момент. При устаревании более 3 минут показываем предупреждение. Нет данных не означает ноль позиций. Реальные сделки не выполняются.</p></section></main>
 <script>
 const base='https://hbvyrznthzpstutcriuw.supabase.co',key='sb_publishable_KUDkzk2p4jgq1vZn_SNlpQ_FcmPqFU5';
@@ -24,7 +25,7 @@ function clearBot(name,label='Вход не выполнен',details='Войд�
  state(name+'-state',label,'status');show(name+'-metric','—');show(name+'-details',details);
  if(name==='impulse')$('impulse-positions').replaceChildren();
 }
-function clearExperimental(label='Войдите для просмотра портфеля.'){show('experimental-state',label);show('experimental-metrics','');$('experimental-positions').replaceChildren();}
+function clearExperimental(label='Войдите для просмотра портфеля.',keepOpen=false){show('experimental-state',label);show('experimental-count','—');show('experimental-metrics','');$('experimental-positions').replaceChildren();$('experimental-list').hidden=true;if(!keepOpen)$('experimental-list').open=false;}
 function reset(){clearExperimental();epoch++;token=null;clearInterval(timer);timer=null;loadingEpoch=-1;['impulse','arb','portfolio'].forEach(n=>clearBot(n));out.replaceChildren();show('trade-state','Войдите для просмотра журнала.');form.hidden=false;logout.hidden=true;msg.textContent='Войдите для просмотра данных.'}
 function renderBot(name,row){
  if(!row){clearBot(name,'Нет снимка','Данные VPS недоступны.');return}
@@ -54,7 +55,8 @@ function renderPortfolio(row){
  show('portfolio-details',['Котировки: '+val(p.quotes),'Без проверенного отчёта: '+val(reasons.missing_verified_report),'Не определён эмитент: '+val(reasons.issuer_unresolved),'Ребалансировка: '+(p.rebalance_enabled===true?'включена':p.rebalance_enabled===false?'выключена':'неизвестно'),'Снимок: '+ts(row.updated_at)].join('\n'));
 }
 function renderExperimental(row){
- clearExperimental();
+ const keepOpen=$('experimental-list').open;
+ clearExperimental('Загрузка портфеля…',true);
  const p=row?.payload;
  if(!p||p.research_only!==true||p.trading_enabled!==false||!Array.isArray(p.open_positions)){clearExperimental('Нет проверенного экспериментального снимка.');return;}
  const positions=p.open_positions;
@@ -63,6 +65,8 @@ function renderExperimental(row){
  const amount=v=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('ru-RU',{maximumFractionDigits:2}):'—';
  show('experimental-state','Снимок: '+ts(row.observed_at)+' · '+(stale?stale+' оценок не подтверждены как свежие':'Все оценки отмечены свежими на момент снимка'));
  show('experimental-metrics',['Виртуальный капитал: '+amount(p.equity)+' ₽','Модельный PnL: '+amount(p.equity-p.initial)+' ₽','Открыто: '+long+' LONG / '+short+' SHORT','Закрыто: '+val(p.closed_count)+' · итог закрытых: '+amount(p.closed_net_pnl)+' ₽'].join('\n'));
+ show('experimental-count',positions.length);
+ show('experimental-summary','Показать открытые позиции ('+positions.length+')');$('experimental-list').hidden=positions.length===0;$('experimental-list').open=keepOpen;
  const root=$('experimental-positions');
  for(const x of positions.slice(0,500)){const a=document.createElement('article');const title=document.createElement('b');title.textContent=x.ticker+' · '+x.direction;const body=document.createElement('p');body.textContent='Количество: '+val(x.qty)+' · Вход: '+amount(x.entry_price)+' · Оценка: '+amount(x.mark)+' · Net PnL: '+amount(x.net_pnl)+' ₽'+(x.mark_fresh===true?'':' · оценка не свежая');a.append(title);a.append(body);root.append(a);}
 }
@@ -83,10 +87,10 @@ async function load(){
  if(e!==epoch)return;
  if(results.some(r=>r.status==='rejected'&&r.reason?.status===401)){reset();msg.textContent='Сессия истекла. Войдите снова.';return;}
  const [bots,portfolio,trades,experimental]=results;
+ if(experimental.status==='fulfilled')renderExperimental(experimental.value[0]);else clearExperimental('Ошибка получения экспериментального портфеля.');
  if(bots.status==='fulfilled'){renderBot('impulse',bots.value.find(x=>x.bot_id==='impulse-vps'));renderBot('arb',bots.value.find(x=>x.bot_id==='arbitrage-vps'))}else{clearBot('impulse','Ошибка получения данных','Повторим через 30 секунд.');clearBot('arb','Ошибка получения данных','Повторим через 30 секунд.');}
  if(portfolio.status==='fulfilled')renderPortfolio(portfolio.value[0]);else clearBot('portfolio','Ошибка получения данных','Повторим через 30 секунд.');
  if(trades.status==='fulfilled')renderTrades(trades.value);else{out.replaceChildren();show('trade-state','Ошибка получения журнала.');}
- if(experimental.status==='fulfilled')renderExperimental(experimental.value[0]);else clearExperimental('Ошибка получения экспериментального портфеля.');
  msg.textContent=(results.every(x=>x.status==='fulfilled')?'Данные обновлены: ':'Часть данных недоступна. Проверка: ')+ts(new Date().toISOString());
  }finally{if(loadingEpoch===e)loadingEpoch=-1}
 }
